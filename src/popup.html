@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TwitchPulse</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Ambient Top Glow -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon128.png" alt="TwitchPulse" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-row">
+            <span class="brand-name">Twitch<span class="brand-accent">Pulse</span></span>
+            <span id="livePill" class="live-pill hidden">
+              <span class="pulse-dot"></span>
+              <span id="livePillCount">0</span> LIVE
+            </span>
+          </div>
+          <!-- Connected User Chip (inline in header for maximum vertical space) -->
+          <div id="userStrip" class="user-chip hidden">
+            <img id="userStripAvatar" class="user-chip-avatar" src="../icons/icon32.png" alt="" />
+            <span id="userStripName" class="user-chip-name">@username</span>
+            <button id="btnChangeUser" class="user-chip-edit" title="Switch Twitch username">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnQuadView" class="icon-btn" title="Open 2×2 Quad View (Watch 4 streams at once)">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="2" width="7" height="7" rx="1.8"/>
+            <rect x="11" y="2" width="7" height="7" rx="1.8"/>
+            <rect x="2" y="11" width="7" height="7" rx="1.8"/>
+            <rect x="11" y="11" width="7" height="7" rx="1.8"/>
+          </svg>
+        </button>
+        <button id="btnToggleAdd" class="icon-btn" title="Quick-add a streamer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button id="btnSyncTwitch" class="icon-btn" title="Sync followed channels from your Twitch account">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+        <button id="btnRefresh" class="icon-btn" title="Refresh live status">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </button>
+        <button id="btnTheme" class="icon-btn" title="Toggle Dark / Light Theme">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Settings & Preferences">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Username Onboarding Banner -->
+    <section id="usernameSetup" class="username-setup hidden">
+      <div class="username-setup-head">
+        <span class="username-setup-title">Connect your Twitch account</span>
+        <span class="username-setup-sub">Enter your username to auto-sync your follows</span>
+      </div>
+      <form id="usernameForm" class="username-form">
+        <div class="input-with-prefix">
+          <span class="at-prefix">@</span>
+          <input
+            id="myUsernameInput"
+            type="text"
+            placeholder="your_twitch_username"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button type="submit" id="btnConnectUsername" class="btn-gradient">Sync Follows</button>
+      </form>
+    </section>
+
+    <!-- Collapsible Quick-Play & Track Drawer -->
+    <form id="addForm" class="add-drawer hidden">
+      <input
+        id="addInput"
+        type="text"
+        placeholder="Channel or VOD link (twitch.tv/videos/...)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" id="btnPlayAny" class="btn-gradient btn-sm" title="Watch this stream right now">Play</button>
+      <button type="button" id="btnQuadAny" class="btn-xs" title="Open in 2×2 Quad View">Quad</button>
+      <button type="submit" id="btnAdd" class="btn-xs" title="Add to your tracked list">+ Track</button>
+    </form>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Segmented Pill Navigation Tabs -->
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="live" role="tab">
+          <span class="tab-dot live"></span>
+          Live <span id="tabLiveCount" class="tab-badge">0</span>
+        </button>
+        <button class="tab" data-tab="offline" role="tab">
+          Offline <span id="tabOfflineCount" class="tab-badge">0</span>
+        </button>
+        <button class="tab" data-tab="activity" role="tab">
+          Activity <span id="tabActivityCount" class="tab-badge">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Filter & Sort Controls -->
+    <div id="toolbar" class="toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search..." />
+      </div>
+      <button id="btnVipFilter" class="chip-btn" title="Show VIP favorites only">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        VIP
+      </button>
+      <select id="tagFilter" class="select-sm" title="Filter by custom tag">
+        <option value="">All Tags</option>
+      </select>
+      <select id="sortSelect" class="select-sm" title="Sort streamers">
+        <option value="favorites">VIP First</option>
+        <option value="viewers">Viewers</option>
+        <option value="uptime">Uptime</option>
+        <option value="alpha">A–Z</option>
+      </select>
+    </div>
+
+    <!-- Multi-Stream Floating Bar -->
+    <div id="multiBar" class="multi-bar hidden">
+      <div class="multi-left">
+        <span class="multi-dot"></span>
+        <span id="multiCount">0 selected</span>
+      </div>
+      <div class="multi-actions">
+        <button id="btnQuadSelected" class="btn-xs btn-accent" title="Watch selected streams in a 2×2 Quad View grid">Quad View</button>
+        <button id="btnTileWatch" class="btn-xs" title="Open side-by-side tiled Chrome windows">Tile</button>
+        <button id="btnClearMulti" class="btn-xs btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <!-- Main Content List -->
+    <main id="contentList" class="content-list">
+      <!-- Rendered dynamically by popup.js -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="footerStatus" class="footer-status">Ready</span>
+      <div class="footer-links">
+        <button id="btnQuickSync" class="link-btn" title="Re-sync follows from Twitch">Sync</button>
+        <span class="dot-sep">·</span>
+        <button id="btnFooterThumbs" class="link-btn" title="Toggle live stream preview thumbnails">Hide Previews</button>
+        <span class="dot-sep">·</span>
+        <button id="btnFooterOptions" class="link-btn">Settings</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Edit Streamer Tags & Notes Modal -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Streamer</h3>
+        <button id="btnCloseModal" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">
+          Custom Tags (comma-separated)
+          <input id="modalTagsInput" type="text" placeholder="e.g. FPS, Cozy, Esports, Drops" />
+        </label>
+        <label class="field-label">
+          Personal Notes
+          <textarea id="modalNotesInput" rows="2" placeholder="Schedule, favorite games, etc."></textarea>
+        </label>
+        <div class="modal-toggles">
+          <label class="switch-row">
+            <span>VIP Favorite (Pin to top)</span>
+            <input id="modalVipCheck" type="checkbox" class="switch-input" />
+          </label>
+          <label class="switch-row">
+            <span>Desktop alert when live</span>
+            <input id="modalNotifyCheck" type="checkbox" class="switch-input" />
+          </label>
+          <label class="switch-row">
+            <span>Auto-open tab when live</span>
+            <input id="modalAutoOpenCheck" type="checkbox" class="switch-input" />
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCancelModal" class="btn-secondary">Cancel</button>
+        <button id="btnSaveModal" class="btn-gradient">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

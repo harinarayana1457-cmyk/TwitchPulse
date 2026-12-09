@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TwitchPulse — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../icons/icon128.png" alt="TwitchPulse" class="logo" />
+        <div>
+          <h1>Twitch<span class="brand-accent">Pulse</span> Settings</h1>
+          <p class="subtitle">Customize alerts, quiet hours, appearance, and optional Twitch API sync</p>
+        </div>
+      </div>
+      <div id="statusToast" class="status-toast hidden"></div>
+    </header>
+
+    <!-- Section 0: Your Twitch Username (Primary Mode) -->
+    <section class="card">
+      <div class="card-title-row">
+        <h2>👤 Your Twitch Username</h2>
+        <span id="usernameStatusBadge" class="pill">Not Set</span>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        Enter your Twitch username to automatically sync and track all the streamers you follow — no API key required (just stay signed in to <code>twitch.tv</code> in Chrome).
+      </p>
+      <div class="inline-form">
+        <input id="myUsernameInput" type="text" placeholder="Enter your Twitch username..." spellcheck="false" />
+        <button id="btnSaveUsername" class="btn-primary">Save & Sync Follows</button>
+      </div>
+      <label class="checkbox-row" style="margin-top: 12px;">
+        <input id="autoSyncOnTwitchVisit" type="checkbox" />
+        <span>Auto-sync newly followed channels whenever I visit twitch.tv</span>
+      </label>
+    </section>
+
+    <!-- Section 1: Twitch Account OAuth Sync -->
+    <section class="card">
+      <div class="card-title-row">
+        <h2>🔗 Twitch Account Sync (Optional — Full Helix API)</h2>
+        <span id="oauthBadge" class="pill">Zero-Config Mode</span>
+      </div>
+      <p class="muted">
+        TwitchPulse works right away with <strong>Zero-Config Mode</strong>. Connect your Twitch account via a free Twitch Developer App to unlock <strong>1-click sync of all followed channels</strong>, exact viewer counts, game categories, and stream tags.
+      </p>
+
+      <div id="connectedBox" class="connected-box hidden">
+        <div class="connected-user">
+          <img id="connectedAvatar" class="connected-avatar" src="" alt="" />
+          <div>
+            <div id="connectedName" class="connected-name"></div>
+            <div class="muted small">Connected via Twitch Helix API</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btnSyncFollows" class="btn-primary">Sync Followed Channels</button>
+          <button id="btnDisconnect" class="btn-danger">Disconnect</button>
+        </div>
+      </div>
+
+      <div id="oauthSetupBox" class="setup-box">
+        <ol class="steps">
+          <li>Open <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener">Twitch Developer Console</a> and register an application (Category: <em>Browser Extension</em>).</li>
+          <li>Copy this exact <strong>OAuth Redirect URL</strong> and paste it into Twitch:
+            <div class="copy-row">
+              <code id="redirectUriCode">Loading...</code>
+              <button id="btnCopyRedirect" class="btn-secondary btn-sm">Copy</button>
+            </div>
+          </li>
+          <li>Paste your Twitch <strong>Client ID</strong> below and click Connect:</li>
+        </ol>
+
+        <div class="inline-form">
+          <input id="clientIdInput" type="text" placeholder="Enter Twitch Client ID..." spellcheck="false" />
+          <button id="btnConnectTwitch" class="btn-primary">Connect Twitch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Polling & Notifications -->
+    <section class="card">
+      <h2>🔔 Polling & Notifications</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Check Interval</span>
+          <select id="pollInterval">
+            <option value="1">Every 1 minute (Fastest)</option>
+            <option value="2">Every 2 minutes</option>
+            <option value="3">Every 3 minutes</option>
+            <option value="5">Every 5 minutes</option>
+            <option value="10">Every 10 minutes</option>
+            <option value="15">Every 15 minutes</option>
+          </select>
+        </label>
+
+        <div class="toggles-col">
+          <label class="checkbox-row">
+            <input id="notificationsEnabled" type="checkbox" />
+            <span>Enable desktop live notifications</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="notifyVipOnly" type="checkbox" />
+            <span>Only notify for ★ VIP favorites</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>🌙 Quiet Hours (Do Not Disturb)</h3>
+      <label class="checkbox-row" style="margin-bottom: 10px;">
+        <input id="dndEnabled" type="checkbox" />
+        <span>Silence notifications during scheduled hours</span>
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span>Start Time</span>
+          <input id="dndStart" type="time" value="23:00" />
+        </label>
+        <label class="field">
+          <span>End Time</span>
+          <input id="dndEnd" type="time" value="08:00" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 3: Appearance -->
+    <section class="card">
+      <h2>🎨 Appearance</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Theme</span>
+          <select id="themeSelect">
+            <option value="dark">Dark (Twitch Native)</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Toolbar Badge Color</span>
+          <div class="color-swatches" id="badgeSwatches">
+            <button type="button" class="swatch" data-color="#9146FF" style="background:#9146FF" title="Twitch Purple"></button>
+            <button type="button" class="swatch" data-color="#EB0400" style="background:#EB0400" title="Live Red"></button>
+            <button type="button" class="swatch" data-color="#00C853" style="background:#00C853" title="Emerald Green"></button>
+            <button type="button" class="swatch" data-color="#F5B400" style="background:#F5B400" title="Gold"></button>
+            <button type="button" class="swatch" data-color="#1E88E5" style="background:#1E88E5" title="Ocean Blue"></button>
+          </div>
+        </label>
+      </div>
+      <label class="checkbox-row" style="margin-top: 12px;">
+        <input id="showThumbnails" type="checkbox" />
+        <span>Show 16:9 live stream preview thumbnails in popup</span>
+      </label>
+    </section>
+
+    <!-- Section 4: Bulk Import & Backup -->
+    <section class="card">
+      <h2>📦 Bulk Import & JSON Backup</h2>
+      <label class="field">
+        <span>Bulk Add Streamers (usernames or Twitch URLs, separated by commas or new lines)</span>
+        <textarea id="bulkInput" rows="3" placeholder="shroud&#10;pokimane&#10;https://www.twitch.tv/kaicenat"></textarea>
+      </label>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button id="btnBulkAdd" class="btn-primary">Bulk Add Streamers</button>
+        <button id="btnExportJson" class="btn-secondary">Export Backup (.json)</button>
+        <label class="btn-secondary file-btn">
+          Import Backup (.json)
+          <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
