@@ -11,15 +11,15 @@ A sleek, obsidian-violet **Chrome Manifest V3** extension engineered to track yo
 
 [![Chrome MV3](https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
 [![JavaScript ES2022](https://img.shields.io/badge/JavaScript-ES2022%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](src/background.js)
-[![Zero Config](https://img.shields.io/badge/Setup-Zero%20API%20Key%20Required-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](#-dual-mode-data--sync-engine)
-[![Shadow DOM](https://img.shields.io/badge/Quad%20Theater-Shadow%20DOM%202x2-A855F7?style=for-the-badge)](#-native-22-quad-view-theater)
+[![Zero Config](https://img.shields.io/badge/Setup-Zero%20API%20Key%20Required-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](#1-dual-mode-data--sync-engine)
+[![Shadow DOM](https://img.shields.io/badge/Quad%20Theater-Shadow%20DOM%202x2-A855F7?style=for-the-badge)](#2-native-22-quad-view-theater)
 [![VOD Sync](https://img.shields.io/badge/IRL%20Engine-Real--World%20VOD%20Sync-00E5FF?style=for-the-badge)](#3-irl-group-vod-sync-engine)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Storage-00C853?style=for-the-badge)](#-permissions--privacy-model)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <br/>
 
-[Overview](#-overview) • [System Architecture](#-system-architecture) • [Key Highlights](#-key-highlights) • [Feature Deep Dive](#-feature-deep-dive) • [Installation & Quickstart](#-installation--quickstart) • [Quad-View URL Parameters](#-quad-view-url--target-reference) • [Permissions & Privacy](#-permissions--privacy-model) • [Project Structure](#-project-structure) • [Connect & Author](#-connect--author)
+[Overview](#-overview) • [Live Visual Previews](#-live-visual-previews) • [System Architecture](#-system-architecture) • [Key Highlights](#-key-highlights) • [Feature Deep Dive](#-feature-deep-dive) • [Installation & Quickstart](#-installation--quickstart) • [Quad-View URL Reference](#-quad-view-url--target-reference) • [Permissions & Privacy](#-permissions--privacy-model) • [Project Structure](#-project-structure) • [Connect & Author](#-connect--author)
 
 ---
 
@@ -35,6 +35,57 @@ Watching multiple Twitch streamers during esports tournaments, co-streams, or mu
 1. **Zero-Config Live Tracking**: Enter your Twitch username to automatically discover and monitor the channels you follow using concurrent public JSON-LD / OpenGraph parsing and passive `twitch.tv` DOM sync — with optional **Official Twitch Helix OAuth 2.0** support built right into Settings.
 2. **First-Party 2×2 Quad-View Theater**: Injects an isolated Shadow DOM theater directly onto `www.twitch.tv` (`parent=www.twitch.tv`), allowing 4 official Twitch players (live channels or recorded VODs) to play smoothly in `2×2 Quad`, `1+3 Focus`, or `2×1 Split` layouts alongside a tabbed live chat sidebar.
 3. **Real-World IRL VOD Synchronization**: Automatically reads each recorded broadcast's exact UTC start timestamp, computes per-streamer time offsets, and snaps every POV to the exact same real-world second with master timeline scrubbing and per-slot `±1s / ±5s` fine-tuning.
+
+---
+
+## 🖥️ Live Visual Previews
+
+### 1. Native 2×2 Quad-View Multi-Stream Theater
+Watch up to **4 simultaneous live Twitch channels or past broadcasts** inside a single browser tab with an active-audio glow border, inline quick-play bar, 1-click **🔊 Unmute All**, slide-out chat, and fullscreen mode:
+
+<div align="center">
+  <img src="screenshots/quad-view.jpg" alt="TwitchPulse 2×2 Quad View — 4 Simultaneous Live Streams" width="100%" />
+  <p><em><strong>2×2 Quad Grid</strong> — 4 concurrent first-party Twitch players running smoothly inside an isolated Shadow DOM overlay on <code>twitch.tv</code>.</em></p>
+</div>
+
+<br/>
+
+### 2. Zero-Reload `1+3 Focus` Stage & Master IRL VOD Sync Dock
+Switch instantaneously between grid geometries without reloading active video streams, or open the **⏱ VOD Sync** dock to time-align recorded multi-POV broadcasts:
+
+<div align="center">
+  <img src="screenshots/focus-layout.jpg" alt="TwitchPulse 1+3 Focus Layout — Main Stage + 3 Side Streams" width="100%" />
+  <p><em><strong>1+3 Focus Layout</strong> — Spotlight a primary tournament or co-stream on the main stage while keeping 3 secondary POVs stacked live on the right.</em></p>
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="screenshots/vod-sync.jpg" alt="TwitchPulse Master VOD Sync Dock" width="100%" />
+  <p><em><strong>Master IRL VOD Sync Dock</strong> — 1-click <code>⚡ Auto-Sync VODs</code>, <code>🔄 Re-Sync</code>, synchronized timeline scrubbing (<code>-5m</code> to <code>+5m</code>), and custom <code>Jump All</code> timestamp seeking.</em></p>
+</div>
+
+<br/>
+
+### 3. Obsidian-Violet Toolbar Popup & Live Stream HUD
+
+<table>
+  <tr>
+    <td width="380" align="center">
+      <img src="screenshots/popup-ui.jpg" alt="TwitchPulse Obsidian-Violet Popup UI" width="360" />
+    </td>
+    <td valign="top">
+      <h4>⚡ Instant Command Center</h4>
+      <ul>
+        <li><strong>Username-First Sync</strong>: Inline <code>@username</code> identity chip with 1-click follow sync and live counter pill (<code>🔴 4 LIVE</code>).</li>
+        <li><strong>Segmented Navigation</strong>: Switch cleanly across <strong>Live</strong>, <strong>Offline</strong>, and a 50-event <strong>Activity</strong> history feed.</li>
+        <li><strong>16:9 Hero Preview Cards</strong>: Cache-busted live stream thumbnails with live uptime badges (<code>5h 3m</code>) and multi-select Quad/Tile checkboxes.</li>
+        <li><strong>1-Click Stream Actions</strong>: Launch <code>▶ Watch</code>, borderless <code>Popout</code>, or <code>Chat</code>, plus per-streamer <strong>★ VIP</strong>, <strong>🔔 Desktop Alert</strong>, <strong>⚡ Auto-Open Tab</strong>, and <strong>🏷️ Custom Tag/Note</strong> controls.</li>
+        <li><strong>Compact & Filtered Views</strong>: Instant search, VIP filter chip, custom tag dropdown, sort modes (<code>VIP First</code>, <code>Viewers</code>, <code>Uptime</code>, <code>A–Z</code>), and Compact View toggle.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -96,31 +147,19 @@ flowchart TD
 
 ## 🔍 Feature Deep Dive
 
-### 1. Dual-Mode Data & Sync Engine (`src/twitch-api.js`)
-TwitchPulse implements a resilient two-tier fetching architecture so users never hit an onboarding wall:
-- **Mode 1 — Zero-Config Public Engine (Default)**: Dispatches a 5-worker concurrent fetch pool to parse embedded `application/ld+json` (`BroadcastEvent` / `VideoObject`) and OpenGraph metadata directly from public channel and VOD pages, paired with `content-twitch.js` to sync followed channels from your active `twitch.tv` session.
+### 1. Dual-Mode Data & Sync Engine
+Implemented in [`src/twitch-api.js`](src/twitch-api.js), TwitchPulse uses a resilient two-tier fetching architecture so users never hit an onboarding wall:
+- **Mode 1 — Zero-Config Public Engine (Default)**: Dispatches a 5-worker concurrent fetch pool to parse embedded `application/ld+json` (`BroadcastEvent` / `VideoObject`) and OpenGraph metadata directly from public channel and VOD pages, paired with [`src/content-twitch.js`](src/content-twitch.js) to sync followed channels from your active `twitch.tv` session.
 - **Mode 2 — Official Twitch Helix API (Optional)**: Connects via `chrome.identity.launchWebAuthFlow` (`user:read:follows`) to query `/helix/channels/followed` (cursor-paginated up to 1,000 follows), `/helix/streams` & `/helix/users` (batched 100 logins per request), and `/helix/videos` for exact viewer counts, game categories, and stream tags — automatically falling back to Mode 1 if an OAuth token expires.
 
-### 2. Native 2×2 Quad-View Theater (`src/content-quadview.js`)
-Launching Quad View navigates to `https://www.twitch.tv/directory?tp_quad=...`, where `content-quadview.js` silences underlying background media and mounts a full-viewport **Shadow DOM** theater (`#twitchpulse-quad-host`):
+### 2. Native 2×2 Quad-View Theater
+Implemented in [`src/content-quadview.js`](src/content-quadview.js), launching Quad View navigates to `https://www.twitch.tv/directory?tp_quad=...`, silences underlying background media, and mounts a full-viewport **Shadow DOM** theater (`#twitchpulse-quad-host`):
 - **First-Party Embed Compliance**: Because the theater runs directly on `www.twitch.tv`, official `player.twitch.tv` and `twitch.tv/embed/<channel>/chat` iframes authenticate seamlessly with `parent=www.twitch.tv`.
 - **Zero-Reload Layout Switching**: Toggle instantaneously between **`2×2 Quad`**, **`1+3 Focus`** (featuring 1-click `★ Main` stage promotion without reloading unaffected slots), and **`2×1 Split`**.
 - **Independent Audio Matrix**: Unmute a single primary stream or engage **🔊 Unmute All** to mix audio across all active POVs simultaneously.
 
-<p align="center">
-  <img src="screenshots/quad-view.jpg" alt="TwitchPulse 2×2 Quad View — 4 Simultaneous Live Streams" width="100%" />
-  <br/>
-  <sub><strong>2×2 Quad Grid</strong> — Watch 4 live streams or VODs simultaneously in one tab with quick-play, independent audio, and 1-click Unmute All.</sub>
-</p>
-
-<p align="center">
-  <img src="screenshots/focus-layout.jpg" alt="TwitchPulse 1+3 Focus Layout — Main Stage + 3 Side Streams" width="100%" />
-  <br/>
-  <sub><strong>1+3 Focus Layout</strong> — Zero-reload switch to a large primary stream with 3 live side streams stacked on the right.</sub>
-</p>
-
 ### 3. IRL Group VOD Sync Engine
-When 2 or more recorded broadcasts (`twitch.tv/videos/...`) are loaded into Quad View, the **VOD Sync Dock** automatically opens to solve multi-POV drift:
+When 2 or more recorded broadcasts (`twitch.tv/videos/...`) are loaded into Quad View, the **VOD Sync Dock** automatically opens to eliminate multi-POV timestamp drift:
 
 1. **Metadata Extraction**: Queries each VOD's exact real-world start timestamp (`startMs` from `VideoObject.uploadDate` or Helix `created_at`).
 2. **Common Real-World Anchor**: Computes the earliest real-world moment all loaded streamers were broadcasting simultaneously:
@@ -129,21 +168,11 @@ When 2 or more recorded broadcasts (`twitch.tv/videos/...`) are loaded into Quad
    $$\Delta_i = \left\lfloor \frac{T_{\text{anchor}} - T_{\text{start}, i}}{1000} \right\rfloor, \qquad t_i = \max\left(0,\; t_{\text{master}} + \Delta_i + \delta_{\text{nudge}, i}\right)$$
 4. **Live Scrubbing & Fine-Tuning**: Jump every VOD simultaneously (`-5m`, `-1m`, `-10s`, `+10s`, `+1m`, `+5m`, or custom `1h15m` / `01:15:00`), click **🔄 Re-Sync** if one player buffers, or apply per-slot **`-5s / -1s / +1s / +5s`** nudges to compensate for encoder latency.
 
-<p align="center">
-  <img src="screenshots/vod-sync.jpg" alt="TwitchPulse Master VOD Sync Dock" width="100%" />
-  <br/>
-  <sub><strong>Master VOD Sync Dock</strong> — 1-click <code>⚡ Auto-Sync VODs</code>, <code>🔄 Re-Sync</code>, synchronized timeline scrubbing, and custom <code>Jump All</code> controls.</sub>
-</p>
-
-### 4. Luxury Popup, Smart Filtering & Activity Log (`src/popup.js`)
-- **3 Segmented Views**: **Live** (with 16:9 cache-busted live preview cards, uptime timers, and viewer counts), **Offline** (with last-seen timestamps and quick VOD access), and **Activity** (rolling 50-event go-live timeline).
-- **Rich Streamer Organization**: Filter by search query, **★ VIP** toggle, or custom user tags (`FPS`, `IRL`, `Esports`, `Drops`), and sort by `VIP First`, `Viewers`, `Uptime`, or `A–Z`.
-
-<p align="center">
-  <img src="screenshots/popup-ui.jpg" alt="TwitchPulse Obsidian-Violet Popup UI" width="420" />
-  <br/>
-  <sub><strong>Obsidian-Violet Popup UI</strong> — Live badge counter, 16:9 hero preview cards, uptime pill, Watch/Popout/Chat actions, and VIP/Alert/Auto-Open toggles.</sub>
-</p>
+### 4. Smart Alerts, Quiet Hours & Backup Portability
+Implemented across [`src/background.js`](src/background.js) and [`src/options.js`](src/options.js):
+- **Flicker-Proof Transition Diffing**: Preserves prior live state across transient network hiccups so temporary packet drops never trigger duplicate go-live alerts.
+- **Overnight-Aware Quiet Hours (DND)**: Silences desktop alerts across configurable windows (e.g., `23:00` → `08:00`) while still updating the live toolbar badge and 50-event activity feed.
+- **Bulk Import & JSON Snapshots**: Paste newline/comma-separated channel lists or export/import full `.json` backups of your tracked roster, tags, notes, VIP flags, and preferences.
 
 ---
 
@@ -174,7 +203,7 @@ cd TwitchPulse
 
 <br/>
 
- TwitchPulse works out of the box with zero API keys, but you can optionally connect a free Twitch Developer App for 100-channel batched Helix polling and exact viewer counts:
+TwitchPulse works out of the box with zero API keys, but you can optionally connect a free Twitch Developer App for 100-channel batched Helix polling and exact viewer counts:
 1. Open **TwitchPulse Settings** (gear icon in the popup).
 2. Copy the pre-generated **OAuth Redirect URL** shown in the **Twitch Account Sync** card.
 3. Create a free app in the [Twitch Developer Console](https://dev.twitch.tv/console/apps/create) (*Category*: `Browser Extension`) and paste the Redirect URL.
@@ -225,6 +254,11 @@ TwitchPulse/
 │   ├── icon32.png               # Retina toolbar 32×32 asset
 │   ├── icon48.png               # Extensions page 48×48 asset
 │   └── icon128.png              # Brand mark, notifications & Quad-View badge (128×128)
+├── screenshots/
+│   ├── quad-view.jpg            # 2×2 Quad-View Theater running 4 simultaneous live streams
+│   ├── focus-layout.jpg         # Zero-reload 1+3 Focus stage layout preview
+│   ├── vod-sync.jpg             # Master IRL Group VOD Sync dock & timeline controls
+│   └── popup-ui.jpg             # Obsidian-violet extension popup & 16:9 hero preview cards
 ├── src/
 │   ├── background.js            # MV3 service worker: polling, alerts, badge, window tiling & IPC router
 │   ├── twitch-api.js            # Dual-mode data layer: Zero-Config JSON-LD/OG parser + Helix OAuth API
@@ -237,8 +271,9 @@ TwitchPulse/
 │   ├── options.css              # Settings dashboard layout & theme styling
 │   └── options.js               # Settings persistence, OAuth trigger, bulk import & JSON export/import
 ├── manifest.json                # Chrome Extension Manifest V3 configuration
+├── LICENSE                      # MIT License
 ├── .gitignore                   # OS & editor ignore rules
-└── README.md                    # Architecture, feature documentation & installation guide
+└── README.md                    # Architecture, visual showcase & installation guide
 ```
 
 ---
