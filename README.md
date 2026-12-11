@@ -107,6 +107,18 @@ Launching Quad View navigates to `https://www.twitch.tv/directory?tp_quad=...`, 
 - **Zero-Reload Layout Switching**: Toggle instantaneously between **`2×2 Quad`**, **`1+3 Focus`** (featuring 1-click `★ Main` stage promotion without reloading unaffected slots), and **`2×1 Split`**.
 - **Independent Audio Matrix**: Unmute a single primary stream or engage **🔊 Unmute All** to mix audio across all active POVs simultaneously.
 
+<p align="center">
+  <img src="screenshots/quad-view.jpg" alt="TwitchPulse 2×2 Quad View — 4 Simultaneous Live Streams" width="100%" />
+  <br/>
+  <sub><strong>2×2 Quad Grid</strong> — Watch 4 live streams or VODs simultaneously in one tab with quick-play, independent audio, and 1-click Unmute All.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/focus-layout.jpg" alt="TwitchPulse 1+3 Focus Layout — Main Stage + 3 Side Streams" width="100%" />
+  <br/>
+  <sub><strong>1+3 Focus Layout</strong> — Zero-reload switch to a large primary stream with 3 live side streams stacked on the right.</sub>
+</p>
+
 ### 3. IRL Group VOD Sync Engine
 When 2 or more recorded broadcasts (`twitch.tv/videos/...`) are loaded into Quad View, the **VOD Sync Dock** automatically opens to solve multi-POV drift:
 
@@ -117,9 +129,21 @@ When 2 or more recorded broadcasts (`twitch.tv/videos/...`) are loaded into Quad
    $$\Delta_i = \left\lfloor \frac{T_{\text{anchor}} - T_{\text{start}, i}}{1000} \right\rfloor, \qquad t_i = \max\left(0,\; t_{\text{master}} + \Delta_i + \delta_{\text{nudge}, i}\right)$$
 4. **Live Scrubbing & Fine-Tuning**: Jump every VOD simultaneously (`-5m`, `-1m`, `-10s`, `+10s`, `+1m`, `+5m`, or custom `1h15m` / `01:15:00`), click **🔄 Re-Sync** if one player buffers, or apply per-slot **`-5s / -1s / +1s / +5s`** nudges to compensate for encoder latency.
 
+<p align="center">
+  <img src="screenshots/vod-sync.jpg" alt="TwitchPulse Master VOD Sync Dock" width="100%" />
+  <br/>
+  <sub><strong>Master VOD Sync Dock</strong> — 1-click <code>⚡ Auto-Sync VODs</code>, <code>🔄 Re-Sync</code>, synchronized timeline scrubbing, and custom <code>Jump All</code> controls.</sub>
+</p>
+
 ### 4. Luxury Popup, Smart Filtering & Activity Log (`src/popup.js`)
 - **3 Segmented Views**: **Live** (with 16:9 cache-busted live preview cards, uptime timers, and viewer counts), **Offline** (with last-seen timestamps and quick VOD access), and **Activity** (rolling 50-event go-live timeline).
 - **Rich Streamer Organization**: Filter by search query, **★ VIP** toggle, or custom user tags (`FPS`, `IRL`, `Esports`, `Drops`), and sort by `VIP First`, `Viewers`, `Uptime`, or `A–Z`.
+
+<p align="center">
+  <img src="screenshots/popup-ui.jpg" alt="TwitchPulse Obsidian-Violet Popup UI" width="420" />
+  <br/>
+  <sub><strong>Obsidian-Violet Popup UI</strong> — Live badge counter, 16:9 hero preview cards, uptime pill, Watch/Popout/Chat actions, and VIP/Alert/Auto-Open toggles.</sub>
+</p>
 
 ---
 
